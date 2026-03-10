@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your $6 Coffee — Who Gets It?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1510;
+    --muted: #7A6F60;
+    --red: #C0392B;
+    --amber: #D4720C;
+    --green: #2D6A4F;
+    --rule: #D4C9B0;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 28px 48px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .masthead-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .masthead-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .masthead-logo span { color: var(--amber); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 52px 48px 40px;
+    border-bottom: 1px solid var(--rule);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    max-width: 800px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* ── COMPARISON GRID ── */
+  .comparison {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 64px;
+  }
+
+  .col-headers {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr 1fr;
+    gap: 0;
+    border-bottom: 2px solid var(--ink);
+    padding: 32px 0 20px;
+    align-items: end;
+  }
+  .col-headers .spacer { }
+  .col-head {
+    padding: 0 24px;
+    border-left: 1px solid var(--rule);
+  }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .brand-name.red { color: var(--red); }
+  .brand-name.amber { color: var(--amber); }
+  .brand-name.green { color: var(--green); }
+  .brand-owner {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .brand-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .badge-red { background: #FBEAEA; color: var(--red); border: 1px solid #E8C4C4; }
+  .badge-amber { background: #FEF3E2; color: var(--amber); border: 1px solid #F0D9AA; }
+  .badge-green { background: #E8F4EE; color: var(--green); border: 1px solid #B8D9C6; }
+
+  /* ── ROWS ── */
+  .row {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:hover { background: rgba(0,0,0,0.015); }
+
+  .row-label {
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+  }
+  .row-label-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .cell {
+    padding: 20px 24px;
+    border-left: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .cell-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .cell-value.big { font-size: 36px; }
+  .cell-value.red { color: var(--red); }
+  .cell-value.amber { color: var(--amber); }
+  .cell-value.green { color: var(--green); }
+
+  .cell-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+  .cell-note strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .cell-text {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* Special rows */
+  .row-dark {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .row-dark .row-label-text { color: rgba(255,255,255,0.5); }
+  .row-dark .cell { border-left-color: rgba(255,255,255,0.1); }
+  .row-dark .cell-note { color: rgba(255,255,255,0.5); }
+  .row-dark .cell-note strong { color: rgba(255,255,255,0.85); }
+  .row-dark .cell-text { color: var(--cream); }
+  .row-dark:hover { background: #1A1510; }
+
+  .verdict-row {
+    background: #F0EBE0;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ── FOOTNOTE STRIP ── */
+  .footnote-strip {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    padding: 20px 48px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+  }
+  .footnote-strip a { color: rgba(255,255,255,0.4); }
+
+  /* ── STAT CALLOUT ── */
+  .stat-callout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 48px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    padding: 0 32px 0 0;
+    border-right: 1px solid var(--rule);
+    margin-right: 32px;
+  }
+  .stat-item:last-child { border-right: none; margin-right: 0; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-number.red { color: var(--red); }
+  .stat-number.green { color: var(--green); }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── BOTTOM CTA ── */
+  .bottom-bar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .bottom-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    max-width: 560px;
+    line-height: 1.4;
+  }
+  .bottom-text span { color: var(--green); }
+  .tag-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ownership chain */
+  .ownership-chain {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .chain-step {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chain-step.current {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .chain-arrow { color: var(--rule); }
+
+  /* sugar bar */
+  .sugar-bar-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .sugar-bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sugar-bar {
+    height: 8px;
+    border-radius: 2px;
+    background: var(--rule);
+    overflow: hidden;
+  }
+  .sugar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+  .fill-red { background: var(--red); }
+  .fill-amber { background: var(--amber); }
+  .fill-green { background: var(--green); }
+
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div style="border-bottom: 2px solid #1A1510; padding: 20px 48px; display:flex; justify-content:space-between; align-items:center;">
+  <div style="font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; font-weight:500;">
+    TRACED<span style="color:#D4720C;">HEALTH</span>
+  </div>
+  <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:#7A6F60;">
+    Consumer Transparency Report
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">The Coffee Dollar — Follow the Money</div>
+  <h1>Your $6 cup.<br><em>Who actually gets it?</em></h1>
+  <p class="hero-sub">Three coffee shops. Nearly identical prices. Completely different destinations for your money. Here's what the receipt doesn't tell you.</p>
+</div>
+
+<!-- STAT CALLOUTS -->
+<div class="stat-callout">
+  <div class="stat-item">
+    <div class="stat-number red">$95.8M</div>
+    <div class="stat-label">Starbucks CEO compensation<br>in 2024 — for 4 months of work</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number" style="color: #D4720C;">3×</div>
+    <div class="stat-label">Times Blue Bottle has changed<br>hands since 2017. Now owned by<br>Luckin Coffee's Chinese PE backer</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number green">100%</div>
+    <div class="stat-label">Of your dollar at Ritual stays<br>in the local economy — founder-owned,<br>SF-roasted since 2005</div>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="comparison">
+
+  <!-- COLUMN HEADERS -->
+  <div class="col-headers">
+    <div class="spacer"></div>
+
+    <div class="col-head">
+      <div class="brand-owner">NASDAQ: SBUX</div>
+      <div class="brand-name red">Starbucks</div>
+      <div class="brand-badge badge-red">Corporate Chain</div>
+    </div>
+
+    <div class="col-head">
+      <div class="brand-owner">Centurium Capital / Luckin backer</div>
+      <div class="brand-name amber">Blue Bottle</div>
+      <div class="brand-badge badge-amber">PE-Acquired</div>
+    </div>
+
+    <div class="col-head">
+      <div class="brand-owner">Founder-owned, SF</div>
+      <div class="brand-name green">Ritual Coffee</div>
+      <div class="brand-badge badge-green">Independent</div>
+    </div>
+  </div>
+
+  <!-- ROW: Price -->
+  <div class="row">
+    <div class="row-label"><span class="row-label-text">Price per latte</span></div>
+    <div class="cell">
+      <div class="cell-value red">$6.45</div>
+      <div class="cell-note">Grande latte, SF average</div>
+    </div>
+    <div class="cell">
+      <div class="cell-value amber">$6.50</div>
+      <div class="cell-note">12oz cortado, SF locations</div>
+    </div>
+    <div class="cell">
+      <div class="cell-value green">$6.25</div>
+      <div class="cell-note">12oz latte, Haight/Castro/Hayes</div>
+    </div>
+  </div>
+
+  <!-- ROW: Where the money goes -->
+  <div class="row row-dark">
+    <div class="row-label"><span class="row-label-text">Where your dollar goes</span></div>
+    <div class="cell">
+      <div class="cell-text" style="color:rgba(255,255,255,0.85);">Shareholders (SBUX stock), corporate HQ in Seattle, CEO compensation, 36,000 global locations' overhead</div>
+    </div>
+    <div class="cell">
+      <div class="cell-text" style="color:rgba(255,255,255,0.85);">Centurium Capital (Beijing PE firm), Nestlé retained capsule business, global expansion into China</div>
+    </div>
+    <div class="cell">
+      <div class="cell-text" style="color:rgba(255,255,255,0.85);">Founders Eileen Rinaldi & Jeremy Tooker, SF staff wages, sourcing direct-trade farmers</div>
+    </div>
+  </div>
+
+  <!-- ROW: Ownership chain -->
+  <div class="row">
+    <div class="row-label"><span class="row-label-text">Ownership history</span></div>
+    <div class="cell">
+      <div class="ownership-chain">
+        <div class="chain-step">1971 — Founded Seattle</div>
+        <div class="chain-step chain-arrow">↓</div>
+        <div class="chain-step current">Public company, 36,000 locations worldwide</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="ownership-chain">
+        <div class="chain-step">2002 — Founded Oakland, CA</div>
+        <div class="chain-step chain-arrow">↓</div>
+        <div class="chain-step">2017 — Nestlé acquires 68% for $425M</div>
+        <div class="chain-step chain-arrow">↓</div>
+        <div class="chain-step current" style="color:var(--amber);">2026 — Sold to Centurium Capital (Luckin backer) for under $400M. Still losing money.</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="ownership-chain">
+        <div class="chain-step">2005 — Founded SF by Eileen Rinaldi</div>
+        <div class="chain-step chain-arrow">↓</div>
+        <div class="chain-step current" style="color:var(--green);">Still founder-owned. No outside investors. No acquisition offers accepted.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW: CEO pay -->
+  <div class="row verdict-row">
+    <div class="row-label"><span class="row-label-text">CEO / founder pay</span></div>
+    <div class="cell">
+      <div class="cell-value big red">$95.8M</div>
+      <div class="cell-note">Brian Niccol, 2024 — for 4 months.<br><strong>6,666× the median barista's $14,674.</strong><br>Commutes from Newport Beach via company jet. Nestlé retained capsule revenue streams.</div>
+    </div>
+    <div class="cell">
+      <div class="cell-value amber">Unknown</div>
+      <div class="cell-note"><strong>PE-owned, not disclosed.</strong> Centurium Capital principals manage a $3B+ fund. Blue Bottle operated at a loss through 2025.</div>
+    </div>
+    <div class="cell">
+      <div class="cell-value green">Owner-operator</div>
+      <div class="cell-note"><strong>Founder still works in the business.</strong> No public comp disclosure. No investor returns to service. Profits stay in the company.</div>
+    </div>
+  </div>
+
+  <!-- ROW: Sugar / what's in your drink -->
+  <div class="row">
+    <div class="row-label"><span class="row-label-text">Sugar in signature drink</span></div>
+    <div class="cell">
+      <div class="sugar-bar-wrap">
+        <div class="cell-value red" style="font-size:28px;">54g</div>
+        <div class="cell-note">Caramel Frappuccino, Grande.<br><strong>More sugar than a can of Coke.</strong><br>Signature drinks avg 40–60g sugar. Syrups contain caramel coloring (Class IV).</div>
+        <div style="margin-top:8px;">
+          <div class="sugar-bar-label">Sugar load vs daily limit (36g for men)</div>
+          <div class="sugar-bar"><div class="sugar-fill fill-red" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="sugar-bar-wrap">
+        <div class="cell-value amber" style="font-size:28px;">~8g</div>
+        <div class="cell-note">Cortado / standard espresso drink.<br><strong>Minimal added sugar.</strong> Specialty-focused menu avoids syrup-heavy drinks by design.</div>
+        <div style="margin-top:8px;">
+          <div class="sugar-bar-label">Sugar load vs daily limit</div>
+          <div class="sugar-bar"><div class="sugar-fill fill-amber" style="width:22%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="sugar-bar-wrap">
+        <div class="cell-value green" style="font-size:28px;">~5g</div>
+        <div class="cell-note">Latte with whole milk, no syrup default.<br><strong>No flavored syrup menu.</strong> Focus on coffee quality, not sweetness masking.</div>
+        <div style="margin-top:8px;">
+          <div class="sugar-bar-label">Sugar load vs daily limit</div>
+          <div class="sugar-bar"><div class="sugar-fill fill-green" style="width:14%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW: Ingredients / sourcing -->
+  <div class="row">
+    <div class="row-label"><span class="row-label-text">Ingredient transparency</span></div>
+    <div class="cell">
+      <div class="cell-text"><strong style="color:var(--red);">Masked.</strong> Syrups contain "natural flavors," caramel color (Class IV), and potassium sorbate. Frappuccinos include 20+ ingredient artificial stabilizers. Full ingredient list not posted in-store.</div>
+    </div>
+    <div class="cell">
+      <div class="cell-text"><strong style="color:var(--amber);">Partial.</strong> Espresso-focused menu is clean. But supply chain now runs through Nestlé infrastructure. Some RTD products use additives. Origin traceability unclear post-PE acquisition.</div>
+    </div>
+    <div class="cell">
+      <div class="cell-text"><strong style="color:var(--green);">Transparent.</strong> Direct-trade sourcing with named farms. Single-origin espresso. Milk from local dairies. No syrups or flavor masking. Roasted in San Francisco.</div>
+    </div>
+  </div>
+
+  <!-- ROW: Worker wages -->
+  <div class="row row-dark">
+    <div class="row-label"><span class="row-label-text">Who makes your drink</span></div>
+    <div class="cell">
+      <div class="cell-text" style="color:rgba(255,255,255,0.85);">
+        <strong style="color:white;">Avg barista: $14,674/yr.</strong> Below federal poverty line. 11,000+ baristas unionized. Starbucks has refused to finalize union contract for 4 years. Ongoing strike as of late 2025.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="cell-text" style="color:rgba(255,255,255,0.85);">
+        <strong style="color:white;">Union drive in 2024.</strong> Boston baristas filed to unionize citing poverty wages, mishandled harassment. Blue Bottle refused recognition. Workers staged statewide walkout.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="cell-text" style="color:rgba(255,255,255,0.85);">
+        <strong style="color:rgba(150,220,170,1);">SF living wage commitment.</strong> Staff paid above SF minimum. Small team, owner-operated. No union needed — workers and owner share goals.
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW: The verdict -->
+  <div class="row verdict-row" style="border-top: 2px solid var(--ink);">
+    <div class="row-label"><span class="row-label-text" style="color:var(--ink); font-weight:600;">The verdict</span></div>
+    <div class="cell">
+      <div class="cell-value" style="font-size:16px; font-family:'Playfair Display',serif; font-style:italic; color:var(--red); line-height:1.4;">"The barista who made this earned less than $15k this year. The CEO earned $95.8M."</div>
+    </div>
+    <div class="cell">
+      <div class="cell-value" style="font-size:16px; font-family:'Playfair Display',serif; font-style:italic; color:var(--amber); line-height:1.4;">"The indie cred is still there. The Oakland founder is not. Neither is Nestlé. Now it's a Chinese PE firm."</div>
+    </div>
+    <div class="cell">
+      <div class="cell-value" style="font-size:16px; font-family:'Playfair Display',serif; font-style:italic; color:var(--green); line-height:1.4;">"Same price. Your money stays in SF. The person who made your coffee might own part of the business."</div>
+    </div>
+  </div>
+
+</div><!-- /comparison -->
+
+<!-- BOTTOM BAR -->
+<div style="border-top: 2px solid var(--ink);">
+  <div class="bottom-bar">
+    <div class="bottom-text">
+      The prices are the same. The destinations aren't.<br>
+      <span>Know where your dollar goes.</span>
+    </div>
+    <div class="tag-line">
+      tracedhealth.com<br>
+      Consumer Transparency Research<br>
+      San Francisco · 2026
+    </div>
+  </div>
+</div>
+
+<!-- FOOTNOTES -->
+<div class="footnote-strip">
+  Sources: Starbucks 2024 proxy statement (CEO comp $95.8M, barista median $14,674) · AFL-CIO Executive Paywatch 2025 (6,666:1 ratio) · Nestlé press release Sept 2017 (Blue Bottle acquisition $425M) · Bloomberg / Caixin March 2026 (Centurium Capital acquisition under $400M) · Starbucks Caramel Frappuccino nutrition facts (54g sugar) · USDA daily added sugar guidelines (36g men, 25g women) · Ritual Coffee Roasters public sourcing statements · tracedhealth.com/brands/starbucks — tracedhealth.com/brands/blue-bottle — tracedhealth.com/brands/ritual-coffee
+</div>
+
+</body>
+</html>

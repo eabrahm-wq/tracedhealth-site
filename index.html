@@ -1,167 +1,599 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Mind Games Directory</title>
-<link rel="icon" href="./logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TracedHealth — Who Really Owns Your Food?</title>
+<meta name="description" content="Trace the ownership behind every food brand, supplement, and product in your kitchen. Know who profits when you buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Epilogue:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-  background:#0b0b0c;
-  color:#f5f5f8;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f8f5ef;
+  --paper2: #f0ebe0;
+  --paper3: #e6dfd2;
+  --ink: #1a1814;
+  --ink2: #3a3630;
+  --mid: #6b6358;
+  --dim: #a09888;
+  --rule: #ddd5c4;
+  --rule2: #ccc3b0;
+  --red: #b83020;
+  --red-light: #fdf1ee;
+  --green: #2a6040;
+  --green-light: #edf3ee;
+  --amber: #a06820;
+  --amber-light: #fdf4e4;
+  --gold: #c8960c;
+  --dark: #111008;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Epilogue', sans-serif;
+  --mono: 'DM Mono', monospace;
 }
-.wrap{max-width:1100px;margin:0 auto;padding:24px}
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #222;
- padding-bottom:12px;
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.65; }
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1000; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
 }
-.brand{
- display:flex;
- gap:12px;
- align-items:center;
- text-decoration:none;
- color:inherit;
+
+/* ── NAV ── */
+nav {
+  height: 52px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 50;
 }
-.logo{width:44px;height:44px;border-radius:12px}
-.right{display:flex;gap:8px}
-.btn{
- padding:8px 12px;
- border-radius:12px;
- border:1px solid #333;
- background:#18181c;
- color:#eee;
- cursor:pointer;
+.nav-logo { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--gold); text-decoration: none; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-link { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.15s; }
+.nav-link:hover { color: var(--ink); }
+.nav-link.active { color: var(--ink); }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.nav-search { padding: 5px 14px; background: transparent; border: 1px solid var(--rule2); font-family: var(--mono); font-size: 10px; color: var(--ink); outline: none; width: 180px; letter-spacing: 0.05em; }
+.nav-search:focus { border-color: var(--ink2); }
+.nav-search::placeholder { color: var(--dim); }
+.nav-search-btn { padding: 5px 14px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.15s; }
+.nav-search-btn:hover { opacity: 0.8; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--dark);
+  position: relative; overflow: hidden;
+  padding: 100px 48px 80px;
 }
-.grid{margin-top:18px}
-.card{
- background:#141418;
- border-radius:16px;
- border:1px solid #262630;
- padding:14px;
- margin-bottom:14px;
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
-input{
- width:100%;
- padding:10px;
- border-radius:12px;
- border:1px solid #333;
- background:#0e0e12;
- color:white;
+.hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-kicker {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px; display: flex; align-items: center; gap: 12px;
 }
-.game{
- margin-top:10px;
- padding:12px;
- border-radius:14px;
- border:1px solid #333;
- background:#101014;
- transition:.15s;
+.hero-kicker::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(52px, 8vw, 108px); font-weight: 300;
+  line-height: 0.95; letter-spacing: -0.01em; color: #f8f5ef; margin-bottom: 32px;
 }
-.game:hover{
- transform:translateY(-3px);
- border-color:#555;
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero h1 strong { font-weight: 700; display: block; }
+.hero-sub { font-size: 18px; color: rgba(248,245,239,0.55); font-weight: 300; max-width: 520px; line-height: 1.7; margin-bottom: 48px; }
+.hero-sub strong { color: rgba(248,245,239,0.85); font-weight: 400; }
+
+/* Search bar in hero */
+.hero-search-wrap { display: flex; gap: 0; max-width: 560px; margin-bottom: 20px; }
+.hero-search {
+  flex: 1; padding: 14px 20px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+  border-right: none; font-family: var(--mono); font-size: 12px; color: #f8f5ef; outline: none;
+  letter-spacing: 0.05em;
 }
-mark{
- background:rgba(255,255,255,.2);
- border-radius:4px;
- padding:2px 4px;
+.hero-search:focus { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+.hero-search::placeholder { color: rgba(248,245,239,0.3); }
+.hero-search-btn {
+  padding: 14px 28px; background: var(--gold); color: var(--dark); font-family: var(--mono);
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; border: none; cursor: pointer;
+  font-weight: 500; transition: opacity 0.15s; white-space: nowrap;
+}
+.hero-search-btn:hover { opacity: 0.85; }
+.hero-or { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+
+/* Alt entry points */
+.hero-entries { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.entry-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border: 1px solid rgba(255,255,255,0.12); background: transparent;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(248,245,239,0.6); text-decoration: none; transition: all 0.2s; cursor: pointer;
+}
+.entry-btn:hover { border-color: rgba(255,255,255,0.3); color: rgba(248,245,239,0.9); background: rgba(255,255,255,0.05); }
+.entry-btn-icon { font-size: 14px; }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--paper2); border-bottom: 1px solid var(--rule);
+  padding: 16px 48px; display: flex; align-items: center; gap: 40px; overflow-x: auto;
+}
+.trust-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; }
+.trust-num { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--ink); }
+.trust-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); line-height: 1.4; }
+.trust-divider { width: 1px; height: 32px; background: var(--rule2); flex-shrink: 0; }
+
+/* ── SECTION HEADERS ── */
+.section { padding: 72px 48px; max-width: 1100px; margin: 0 auto; }
+.section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 36px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+.section-title { font-family: var(--serif); font-size: 32px; font-weight: 300; }
+.section-title em { font-style: italic; }
+.section-link { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; }
+.section-link:hover { color: var(--ink); }
+
+/* ── STORY CARDS ── */
+.story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.story-card {
+  background: var(--paper2); padding: 32px 28px; border: 1px solid var(--rule);
+  text-decoration: none; color: var(--ink); transition: all 0.2s; cursor: pointer; display: block;
+}
+.story-card:hover { background: var(--paper3); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.story-card-icon { font-size: 24px; margin-bottom: 16px; }
+.story-card-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+.story-card-title { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
+.story-card-sub { font-size: 13px; color: var(--mid); line-height: 1.55; font-style: italic; margin-bottom: 16px; }
+.story-card-count { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--dim); }
+.story-card-count span { color: var(--ink); font-weight: 500; }
+
+/* ── BRAND STRIP ── */
+.brand-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.brand-card {
+  padding: 24px 20px; border: 1px solid var(--rule); background: var(--paper2);
+  text-decoration: none; color: var(--ink); transition: all 0.18s; display: block;
+}
+.brand-card:hover { background: var(--paper3); }
+.brand-card-zone { width: 8px; height: 8px; border-radius: 50%; margin-bottom: 12px; }
+.zone-red { background: var(--red); }
+.zone-green { background: var(--green); }
+.zone-yellow { background: #d4720c; }
+.brand-card-name { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.brand-card-parent { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.brand-card-finding { font-size: 12px; color: var(--mid); line-height: 1.5; font-style: italic; }
+
+/* ── DARK FEATURE STRIP ── */
+.dark-strip {
+  background: var(--dark); color: #f8f5ef; padding: 80px 48px;
+  position: relative; overflow: hidden;
+}
+.dark-strip::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.dark-strip-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.dark-strip-text h2 { font-family: var(--serif); font-size: clamp(36px, 5vw, 58px); font-weight: 300; line-height: 1.1; margin-bottom: 20px; }
+.dark-strip-text h2 em { font-style: italic; color: var(--gold); }
+.dark-strip-text p { font-size: 16px; color: rgba(248,245,239,0.55); line-height: 1.7; font-weight: 300; margin-bottom: 28px; }
+.dark-strip-text p strong { color: rgba(248,245,239,0.85); font-weight: 400; }
+.dark-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; background: var(--gold); color: var(--dark); font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: opacity 0.15s; }
+.dark-btn:hover { opacity: 0.85; }
+.dark-strip-features { display: flex; flex-direction: column; gap: 2px; }
+.feature-row { padding: 20px 24px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); display: flex; align-items: flex-start; gap: 16px; }
+.feature-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.feature-title { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(248,245,239,0.8); margin-bottom: 4px; font-weight: 500; }
+.feature-desc { font-size: 13px; color: rgba(248,245,239,0.4); line-height: 1.5; }
+
+/* ── EDITORIAL CALLOUT ── */
+.editorial-strip { background: var(--paper3); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 48px; margin: 0; }
+.editorial-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: center; }
+.editorial-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 16px; }
+.editorial-pullquote { font-family: var(--serif); font-size: clamp(28px, 4vw, 44px); font-weight: 300; font-style: italic; line-height: 1.25; color: var(--ink); }
+.editorial-pullquote em { color: var(--red); font-style: normal; font-weight: 600; }
+.editorial-body { font-size: 15px; line-height: 1.75; color: var(--mid); }
+.editorial-body strong { color: var(--ink); font-weight: 500; }
+
+/* ── ZONE EXPLAINER ── */
+.zone-strip { padding: 72px 48px; background: var(--paper); border-top: 1px solid var(--rule); }
+.zone-inner { max-width: 1100px; margin: 0 auto; }
+.zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 36px; }
+.zone-block { padding: 32px 28px; border: 1px solid var(--rule); }
+.zone-block-dot { width: 12px; height: 12px; border-radius: 50%; margin-bottom: 16px; }
+.zone-block-name { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 8px; }
+.zone-block-name.red { color: var(--red); }
+.zone-block-name.green { color: var(--green); }
+.zone-block-name.amber { color: var(--amber); }
+.zone-block-desc { font-size: 14px; color: var(--mid); line-height: 1.6; margin-bottom: 16px; }
+.zone-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+.zone-ex { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; padding: 3px 8px; background: var(--paper2); border: 1px solid var(--rule2); color: var(--mid); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark); color: rgba(248,245,239,0.4);
+  padding: 48px; border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+.footer-brand { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+.footer-tagline { font-size: 13px; color: rgba(248,245,239,0.3); line-height: 1.6; max-width: 240px; }
+.footer-col-title { font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(248,245,239,0.3); margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-link { font-size: 13px; color: rgba(248,245,239,0.4); text-decoration: none; transition: color 0.15s; }
+.footer-link:hover { color: rgba(248,245,239,0.8); }
+.footer-bottom { max-width: 1100px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; color: rgba(248,245,239,0.2); }
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 60px 20px 60px; }
+  .section { padding: 48px 20px; }
+  .story-grid { grid-template-columns: 1fr; }
+  .brand-strip { grid-template-columns: repeat(2,1fr); }
+  .dark-strip { padding: 60px 20px; }
+  .dark-strip-inner { grid-template-columns: 1fr; gap: 40px; }
+  .editorial-inner { grid-template-columns: 1fr; gap: 24px; }
+  .zone-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .trust-bar { padding: 16px 20px; }
+  .editorial-strip { padding: 40px 20px; }
+  .zone-strip { padding: 48px 20px; }
 }
 </style>
 </head>
-
 <body>
-<div class="wrap">
 
-<header>
-<a href="./" class="brand">
-<img src="./logo.png" class="logo">
-<div>
-<h2 style="margin:0">Daily Mind Games Directory</h2>
-<div style="opacity:.6">One bookmark for your daily puzzle routine.</div>
-</div>
-</a>
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">TracedHealth</a>
+  <div class="nav-links">
+    <a href="brands.html" class="nav-link">Browse Brands</a>
+    <a href="stories.html" class="nav-link">Stories</a>
+    <a href="scan.html" class="nav-link">Scanner</a>
+    <a href="research.html" class="nav-link">For Creators</a>
+    <a href="submit.html" class="nav-link">Submit a Brand</a>
+  </div>
+  <div class="nav-right">
+    <input class="nav-search" id="navSearch" type="text" placeholder="Search a brand…" onkeydown="if(event.key==='Enter')goSearch()">
+    <button class="nav-search-btn" onclick="goSearch()">Go</button>
+  </div>
+</nav>
 
-<div class="right">
-<button class="btn" id="clear">Clear search</button>
-</div>
-</header>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Consumer Transparency Platform</div>
+    <h1>
+      Who really owns<br>
+      <em>your food?</em>
+      <strong></strong>
+    </h1>
+    <p class="hero-sub">
+      The brand looks independent. The label says "natural." But <strong>the ownership tells a different story.</strong> TracedHealth traces every brand back to who actually profits when you buy.
+    </p>
+    <div class="hero-search-wrap">
+      <input class="hero-search" id="heroSearch" type="text" placeholder="Search a brand — Siete, RXBAR, siggi's…" onkeydown="if(event.key==='Enter')goSearchHero()">
+      <button class="hero-search-btn" onclick="goSearchHero()">Trace It →</button>
+    </div>
+    <div class="hero-or">or</div>
+    <div class="hero-entries">
+      <a href="scan.html" class="entry-btn"><span class="entry-btn-icon">📱</span> Scan a barcode</a>
+      <a href="stories.html" class="entry-btn"><span class="entry-btn-icon">📖</span> Read the stories</a>
+      <a href="brands.html" class="entry-btn"><span class="entry-btn-icon">🗂</span> Browse all brands</a>
+      <a href="research.html" class="entry-btn"><span class="entry-btn-icon">✍️</span> Creator tools</a>
+    </div>
+  </div>
+</section>
 
-<div class="grid">
-
-<div class="card">
-<label>Search</label>
-<input id="search" placeholder="Try: chess, wordle, sudoku">
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-num" id="trustBrands">1,257</div>
+    <div class="trust-label">Brands<br>researched</div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-num">190K+</div>
+    <div class="trust-label">Products<br>in database</div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-num">9</div>
+    <div class="trust-label">Cities<br>covered</div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-num" style="color:var(--red);">488</div>
+    <div class="trust-label">Red zone<br>brands</div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-num" style="color:var(--green);">684</div>
+    <div class="trust-label">Independent<br>or clean</div>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-num">$14B+</div>
+    <div class="trust-label">Spent acquiring<br>"natural" brands</div>
+  </div>
 </div>
 
-<div class="card">
-<div id="games"></div>
+<!-- STORIES SECTION -->
+<div style="background: var(--paper); border-bottom: 1px solid var(--rule);">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">The <em>stories</em> behind the labels</h2>
+      <a href="stories.html" class="section-link">All stories →</a>
+    </div>
+    <div class="story-grid" id="storyGrid">
+      <!-- populated by JS or static fallback -->
+      <a href="stories.html#formula-changed" class="story-card">
+        <div class="story-card-icon">🧪</div>
+        <div class="story-card-tag">Investigation</div>
+        <div class="story-card-title">The Formula Changed</div>
+        <div class="story-card-sub">Same packaging. Different ingredients. Nobody told you.</div>
+        <div class="story-card-count"><span>9</span> brands documented</div>
+      </a>
+      <a href="stories.html#bought-buried" class="story-card">
+        <div class="story-card-icon">⚰️</div>
+        <div class="story-card-tag">Investigation</div>
+        <div class="story-card-title">Bought & Buried</div>
+        <div class="story-card-sub">Acquired to be eliminated.</div>
+        <div class="story-card-count"><span>4</span> brands documented</div>
+      </a>
+      <a href="stories.html#values-gap" class="story-card">
+        <div class="story-card-icon">💰</div>
+        <div class="story-card-tag">Investigation</div>
+        <div class="story-card-title">The Values Gap</div>
+        <div class="story-card-sub">The brand you trust. The company that owns it.</div>
+        <div class="story-card-count"><span>10</span> brands documented</div>
+      </a>
+      <a href="stories.html#claim-vs-truth" class="story-card">
+        <div class="story-card-icon">⚖️</div>
+        <div class="story-card-tag">Legal Record</div>
+        <div class="story-card-title">The Claim vs. The Truth</div>
+        <div class="story-card-sub">What they said on the label. What they said in court.</div>
+        <div class="story-card-count"><span>8</span> brands documented</div>
+      </a>
+      <a href="stories.html#against-all-odds" class="story-card">
+        <div class="story-card-icon">🌱</div>
+        <div class="story-card-tag">Independence</div>
+        <div class="story-card-title">Against All Odds</div>
+        <div class="story-card-sub">They had every reason to sell. They didn't.</div>
+        <div class="story-card-count"><span>9</span> brands documented</div>
+      </a>
+      <a href="stories.html#consolidation" class="story-card">
+        <div class="story-card-icon">🏭</div>
+        <div class="story-card-tag">Investigation</div>
+        <div class="story-card-title">The Consolidation</div>
+        <div class="story-card-sub">Three cities. Three indie brands. One holding company.</div>
+        <div class="story-card-count"><span>7</span> brands documented</div>
+      </a>
+    </div>
+  </div>
 </div>
 
+<!-- EDITORIAL CALLOUT -->
+<div class="editorial-strip">
+  <div class="editorial-inner">
+    <div>
+      <div class="editorial-label">Featured Finding</div>
+      <div class="editorial-pullquote">Oatly built its brand fighting <em>corporate power.</em> Then Blackstone bought in.</div>
+    </div>
+    <div class="editorial-body">
+      The progressive oat milk brand built its entire identity on challenging the dairy industry and corporate food systems. Then it accepted investment from Blackstone — the world's largest private equity firm, with deep ties to fossil fuels and the 2008 housing crisis. <strong>The values are still on the carton. The ownership is somewhere else.</strong> This is what TracedHealth calls the Values Gap — and it shows up in more of your cabinet than you'd expect.
+      <br><br>
+      <a href="brands.html" style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); text-decoration: none;">Search Oatly →</a>
+    </div>
+  </div>
 </div>
+
+<!-- FEATURED BRANDS -->
+<div style="background: var(--paper2); border-bottom: 1px solid var(--rule);">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Recently <em>traced</em></h2>
+      <a href="brands.html" class="section-link">Browse all 1,257 brands →</a>
+    </div>
+    <div class="brand-strip" id="brandStrip">
+      <a href="brand-profile-clean.html?brand=siete" class="brand-card">
+        <div class="brand-card-zone zone-red"></div>
+        <div class="brand-card-name">Siete</div>
+        <div class="brand-card-parent">PepsiCo · Acquired 2025 · $1.2B</div>
+        <div class="brand-card-finding">"Family-owned" brand sold to PepsiCo. Formula fate unknown.</div>
+      </a>
+      <a href="brand-profile-clean.html?brand=rxbar" class="brand-card">
+        <div class="brand-card-zone zone-red"></div>
+        <div class="brand-card-name">RXBAR</div>
+        <div class="brand-card-parent">Mars Inc. · Acquired 2017 · $600M</div>
+        <div class="brand-card-finding">"No B.S." bar. Owned by the company that makes Snickers.</div>
+      </a>
+      <a href="brand-profile-clean.html?brand=siggis" class="brand-card">
+        <div class="brand-card-zone zone-red"></div>
+        <div class="brand-card-name">siggi's</div>
+        <div class="brand-card-parent">China Mengniu · Acquired 2018 · $300M</div>
+        <div class="brand-card-finding">Icelandic-branded yogurt owned by Chinese dairy giant.</div>
+      </a>
+      <a href="brand-profile-clean.html?brand=gts-kombucha" class="brand-card">
+        <div class="brand-card-zone zone-green"></div>
+        <div class="brand-card-name">GT's Kombucha</div>
+        <div class="brand-card-parent">Founder-owned · GT Dave</div>
+        <div class="brand-card-finding">Turned down Coke and Pepsi. Still 100% independent.</div>
+      </a>
+      <a href="brand-profile-clean.html?brand=oatly" class="brand-card">
+        <div class="brand-card-zone zone-red"></div>
+        <div class="brand-card-name">Oatly</div>
+        <div class="brand-card-parent">Blackstone (PE) · Public · OTLY</div>
+        <div class="brand-card-finding">Anti-corporate oat milk brand backed by world's largest PE firm.</div>
+      </a>
+      <a href="brand-profile-clean.html?brand=bobs-red-mill" class="brand-card">
+        <div class="brand-card-zone zone-green"></div>
+        <div class="brand-card-name">Bob's Red Mill</div>
+        <div class="brand-card-parent">Employee-owned · ESOP</div>
+        <div class="brand-card-finding">Founder gave the $100M company to his employees on his 81st birthday.</div>
+      </a>
+      <a href="brand-profile-clean.html?brand=poppi" class="brand-card">
+        <div class="brand-card-zone zone-red"></div>
+        <div class="brand-card-name">Poppi</div>
+        <div class="brand-card-parent">PepsiCo · Acquired 2025 · $1.65B</div>
+        <div class="brand-card-finding">The prebiotic soda that Shark Tank made famous — now Big Soda.</div>
+      </a>
+      <a href="brand-profile-clean.html?brand=organic-valley" class="brand-card">
+        <div class="brand-card-zone zone-green"></div>
+        <div class="brand-card-name">Organic Valley</div>
+        <div class="brand-card-parent">Farmer co-op · 1,800 farms</div>
+        <div class="brand-card-finding">Owned by the farmers who grow the food since 1988.</div>
+      </a>
+    </div>
+  </div>
 </div>
+
+<!-- DARK FEATURE: Platform -->
+<div class="dark-strip">
+  <div class="dark-strip-inner">
+    <div class="dark-strip-text">
+      <h2>Four ways to <em>trace</em> what you buy</h2>
+      <p>Every surface in TracedHealth connects to the same database. <strong>Search on the web, scan in the store, share on Instagram,</strong> or dig into the research portal for the full picture.</p>
+      <a href="brands.html" class="dark-btn">Explore the database →</a>
+    </div>
+    <div class="dark-strip-features">
+      <div class="feature-row">
+        <div class="feature-icon">🔍</div>
+        <div>
+          <div class="feature-title">Brand Research Database</div>
+          <div class="feature-desc">1,257 brands. Ownership history, acquisition prices, ingredient changes, clean swaps.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">📱</div>
+        <div>
+          <div class="feature-title">Barcode Scanner</div>
+          <div class="feature-desc">Scan any product in-store. Instantly see who owns it and whether there are independent alternatives nearby.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">🗺</div>
+        <div>
+          <div class="feature-title">Traced Maps Extension</div>
+          <div class="feature-desc">Chrome extension that overlays ownership data on Google Maps and Yelp. See the independence score of every restaurant and café.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">✍️</div>
+        <div>
+          <div class="feature-title">Creator Research Tools</div>
+          <div class="feature-desc">For food and health influencers. Brand vetting reports, FTC compliance checklist, and one-tap Instagram captions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ZONE EXPLAINER -->
+<div class="zone-strip">
+  <div class="zone-inner">
+    <div class="section-header" style="border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 0;">
+      <h2 class="section-title">How we <em>zone</em> a brand</h2>
+      <a href="brands.html" class="section-link">See all zones →</a>
+    </div>
+    <div class="zone-grid">
+      <div class="zone-block">
+        <div class="zone-block-dot zone-red"></div>
+        <div class="zone-block-name red">Red Zone</div>
+        <div class="zone-block-desc">Owned by a large CPG conglomerate, private equity firm, or foreign state-linked entity. May have experienced formula changes, marketing deception, or values misalignment post-acquisition.</div>
+        <div class="zone-examples">
+          <span class="zone-ex">Siete</span>
+          <span class="zone-ex">RXBAR</span>
+          <span class="zone-ex">siggi's</span>
+          <span class="zone-ex">Oatly</span>
+          <span class="zone-ex">Poppi</span>
+        </div>
+      </div>
+      <div class="zone-block">
+        <div class="zone-block-dot zone-yellow"></div>
+        <div class="zone-block-name amber">Yellow Zone</div>
+        <div class="zone-block-desc">VC-backed, PE-minority, or public — not independently owned but not fully absorbed. Founder may still be involved. Monitor for acquisition signals or formula drift.</div>
+        <div class="zone-examples">
+          <span class="zone-ex">Olipop</span>
+          <span class="zone-ex">Liquid Death</span>
+          <span class="zone-ex">Beyond Meat</span>
+          <span class="zone-ex">Magic Spoon</span>
+          <span class="zone-ex">Vital Farms</span>
+        </div>
+      </div>
+      <div class="zone-block">
+        <div class="zone-block-dot zone-green"></div>
+        <div class="zone-block-name green">Green Zone</div>
+        <div class="zone-block-desc">Founder-owned, worker co-op, ESOP, or family-owned with no outside equity. Verified independently. Your money stays closer to the people who make the product.</div>
+        <div class="zone-examples">
+          <span class="zone-ex">GT's Kombucha</span>
+          <span class="zone-ex">Bob's Red Mill</span>
+          <span class="zone-ex">Organic Valley</span>
+          <span class="zone-ex">Lundberg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TracedHealth</div>
+      <div class="footer-tagline">Consumer transparency research. Know who owns your food before you buy it.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Research</div>
+      <div class="footer-links">
+        <a href="brands.html" class="footer-link">Browse Brands</a>
+        <a href="stories.html" class="footer-link">Stories</a>
+        <a href="scan.html" class="footer-link">Scanner</a>
+        <a href="submit.html" class="footer-link">Submit a Brand</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Tools</div>
+      <div class="footer-links">
+        <a href="research.html" class="footer-link">Creator Tools</a>
+        <a href="#" class="footer-link">Chrome Extension</a>
+        <a href="#" class="footer-link">Traced Maps</a>
+        <a href="admin-submissions.html" class="footer-link">Admin</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Editorial</div>
+      <div class="footer-links">
+        <a href="stories.html#formula-changed" class="footer-link">Formula Changed</a>
+        <a href="stories.html#values-gap" class="footer-link">Values Gap</a>
+        <a href="stories.html#against-all-odds" class="footer-link">Against All Odds</a>
+        <a href="stories.html#bought-buried" class="footer-link">Bought & Buried</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 TracedHealth · Consumer Transparency Research · San Francisco</div>
+    <div class="footer-copy">Data updated continuously · Sources cited on each brand profile</div>
+  </div>
+</footer>
 
 <script>
-(function(){
+const API = 'http://localhost:5001';
 
-const games=[
-{name:"Chess.com Daily Puzzle",desc:"One tactical chess puzzle each day."},
-{name:"Lichess Daily Puzzle",desc:"Daily tactics challenge on Lichess."},
-{name:"Wordle",desc:"Guess the daily five‑letter word."},
-{name:"NYT Crossword",desc:"Classic crossword challenge."}
-];
-
-const search=document.getElementById("search");
-const gamesDiv=document.getElementById("games");
-
-function highlight(text,q){
- if(!q)return text;
- const safe=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- return text.replace(new RegExp(`(${safe})`,'ig'),"<mark>$1</mark>");
+function goSearch() {
+  const q = document.getElementById('navSearch').value.trim();
+  if (q) window.location.href = `brand-profile-clean.html?brand=${encodeURIComponent(q)}`;
+}
+function goSearchHero() {
+  const q = document.getElementById('heroSearch').value.trim();
+  if (q) window.location.href = `brand-profile-clean.html?brand=${encodeURIComponent(q)}`;
 }
 
-function render(){
-
- const q=search.value.trim().toLowerCase();
-
- gamesDiv.innerHTML="";
-
- games
- .filter(g=>!q || g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q))
- .forEach(g=>{
-
-   const div=document.createElement("div");
-   div.className="game";
-
-   div.innerHTML=`
-     <div style="font-weight:700">
-       ${highlight(g.name,q)}
-     </div>
-     <div style="opacity:.7;margin-top:4px">
-       ${highlight(g.desc,q)}
-     </div>
-   `;
-
-   gamesDiv.appendChild(div);
-
- });
-
+// Try to load live stats
+async function loadStats() {
+  try {
+    const r = await fetch(`${API}/api/stats`);
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d.total) document.getElementById('trustBrands').textContent = d.total.toLocaleString();
+  } catch(e) {}
 }
-
-search.addEventListener("input",render);
-
-document.getElementById("clear").onclick=()=>{
- search.value="";
- render();
-};
-
-render();
-
-})();
+loadStats();
 </script>
-
 </body>
 </html>

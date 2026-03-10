@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>They Own Your Kitchen — TracedHealth</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --wood-dark: #2C1810;
+  --wood-mid: #4A2C1A;
+  --wood-light: #6B3D22;
+  --wood-grain: #3D2214;
+  --cream: #F2EDE4;
+  --paper: #E8E0D0;
+  --ink: #1A1008;
+  --red: #C0392B;
+  --amber: #D4720C;
+  --green: #2D6A4F;
+  --steel: #8B9EA8;
+  --shadow: rgba(0,0,0,0.6);
+}
+
+body {
+  background: #111008;
+  color: var(--cream);
+  font-family: 'Crimson Pro', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.4;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+.logo span { color: var(--amber); }
+.issue-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 64px 48px 40px;
+  max-width: 900px;
+}
+.hero-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-kicker::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--red);
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 9vw, 110px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.hero h1 .line-accent {
+  color: var(--amber);
+  display: block;
+}
+.hero-body {
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(242,237,228,0.7);
+  max-width: 600px;
+  font-weight: 300;
+}
+.hero-body strong { color: var(--cream); font-weight: 600; }
+
+/* ── CABINET WRAPPER ── */
+.cabinet-section {
+  padding: 20px 48px 64px;
+  position: relative;
+}
+
+.cabinet-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 20px;
+  padding-left: 4px;
+}
+
+/* ── THE CABINET ── */
+.cabinet {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.012) 40px,
+      rgba(255,255,255,0.012) 41px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 8px,
+      rgba(0,0,0,0.08) 8px,
+      rgba(0,0,0,0.08) 9px
+    ),
+    linear-gradient(160deg, var(--wood-mid) 0%, var(--wood-dark) 40%, #1A0C06 100%);
+  border: 3px solid var(--wood-light);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.05),
+    inset 0 -4px 16px rgba(0,0,0,0.4),
+    0 20px 60px rgba(0,0,0,0.7),
+    0 4px 12px rgba(0,0,0,0.5);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* cabinet inner shadow top edge */
+.cabinet::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* cabinet shelf lines */
+.shelf {
+  position: relative;
+  margin-bottom: 8px;
+}
+.shelf::after {
+  content: '';
+  display: block;
+  height: 6px;
+  background: linear-gradient(to bottom, var(--wood-light), var(--wood-dark));
+  border-radius: 1px;
+  margin-top: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+}
+
+.shelf-items {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding: 8px 4px 0;
+}
+
+/* ── PRODUCT ITEM ── */
+.product {
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  animation: fadeInUp 0.5s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.product:nth-child(1) { animation-delay: 0.05s; }
+.product:nth-child(2) { animation-delay: 0.10s; }
+.product:nth-child(3) { animation-delay: 0.15s; }
+.product:nth-child(4) { animation-delay: 0.20s; }
+.product:nth-child(5) { animation-delay: 0.25s; }
+.product:nth-child(6) { animation-delay: 0.30s; }
+
+.product-inner {
+  position: relative;
+  transition: transform 0.2s ease;
+}
+.product:hover .product-inner {
+  transform: translateY(-6px);
+}
+
+/* The "label" front of product */
+.product-face {
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow:
+    2px 3px 8px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.product-face::after {
+  content: attr(data-brand);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: rgba(0,0,0,0.85);
+  color: var(--cream);
+  backdrop-filter: blur(2px);
+}
+
+.product:hover .product-face::after {
+  opacity: 1;
+}
+
+.brand-label {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+  padding: 0 6px;
+}
+
+.brand-sub {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 9px;
+  text-align: center;
+  opacity: 0.7;
+  margin-top: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Owner badge that appears on hover */
+.owner-reveal {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 50;
+}
+
+.product:hover .owner-reveal {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.owner-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.owner-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.owner-name.red { background: var(--red); color: white; }
+.owner-name.amber { background: var(--amber); color: white; }
+.owner-name.green { background: var(--green); color: white; }
+
+.owner-acq {
+  font-family: 'Crimson Pro', serif;
+  font-size: 10px;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+}
+
+.owner-arrow {
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--red);
+}
+.owner-arrow.amber { border-top-color: var(--amber); }
+.owner-arrow.green { border-top-color: var(--green); }
+
+/* Zone dot */
+.zone-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  top: 5px; right: 5px;
+  z-index: 2;
+}
+.zone-dot.red { background: var(--red); box-shadow: 0 0 4px var(--red); }
+.zone-dot.amber { background: var(--amber); box-shadow: 0 0 4px var(--amber); }
+.zone-dot.green { background: var(--green); box-shadow: 0 0 4px var(--green); }
+
+/* Product sizes */
+.size-tall { width: 56px; height: 100px; }
+.size-medium { width: 62px; height: 80px; }
+.size-wide { width: 80px; height: 72px; }
+.size-short { width: 54px; height: 64px; }
+.size-can { width: 48px; height: 72px; border-radius: 4px 4px 2px 2px !important; }
+.size-box { width: 70px; height: 90px; }
+.size-jar { width: 58px; height: 68px; border-radius: 4px !important; }
+
+/* Color schemes for products */
+.color-green-brand { background: linear-gradient(160deg, #2D5A27, #1A3A15); color: #8FD186; }
+.color-red-brand { background: linear-gradient(160deg, #8B1A1A, #5C0E0E); color: #F4A4A4; }
+.color-blue-brand { background: linear-gradient(160deg, #1A3D5C, #0F2438); color: #7DB8E0; }
+.color-orange-brand { background: linear-gradient(160deg, #8B4A0A, #5C2E05); color: #F4B87A; }
+.color-white-brand { background: linear-gradient(160deg, #D8D0C0, #B8B0A0); color: #2C1810; }
+.color-yellow-brand { background: linear-gradient(160deg, #7A6A0A, #4A4005); color: #F0D870; }
+.color-teal-brand { background: linear-gradient(160deg, #0A5A52, #063830); color: #70E0D4; }
+.color-purple-brand { background: linear-gradient(160deg, #3D1A5C, #260F3A); color: #C4A0E8; }
+.color-tan-brand { background: linear-gradient(160deg, #6B4A2A, #4A3018); color: #E0C4A0; }
+.color-navy-brand { background: linear-gradient(160deg, #0A1A3D, #060F26); color: #809ACA; }
+
+/* ── OWNER LEGEND ── */
+.legend-section {
+  padding: 48px 48px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2px;
+}
+
+.owner-block {
+  padding: 24px 28px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  transition: background 0.2s ease;
+}
+.owner-block:hover { background: rgba(255,255,255,0.04); }
+
+.owner-block-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.owner-block-name.red { color: var(--red); }
+.owner-block-name.amber { color: var(--amber); }
+.owner-block-name.green { color: var(--green); }
+
+.owner-block-type {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 12px;
+}
+
+.owner-brands-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.owner-brand-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  color: rgba(255,255,255,0.6);
+}
+
+.owner-stat {
+  margin-top: 12px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+}
+
+/* ── STAT ROW ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 48px 48px 0;
+}
+.stat-box {
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+}
+.stat-box-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-box-num.red { color: var(--red); }
+.stat-box-num.amber { color: var(--amber); }
+.stat-box-num.green { color: var(--green); }
+.stat-box-num.steel { color: var(--steel); }
+.stat-box-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+}
+
+/* ── BOTTOM ── */
+.bottom {
+  padding: 48px 48px 64px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: 48px;
+}
+.bottom-cta {
+  font-family: 'Crimson Pro', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+  max-width: 500px;
+}
+.bottom-cta strong { color: var(--cream); font-style: normal; }
+.bottom-cta em { color: var(--amber); }
+.bottom-meta {
+  text-align: right;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  line-height: 2;
+}
+
+/* hover instruction */
+.hover-hint {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+  padding: 16px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.hover-hint::before, .hover-hint::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 40px 24px 32px; }
+  .cabinet-section { padding: 16px 16px 48px; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); padding: 32px 24px 0; }
+  .legend-section { padding: 32px 24px 0; }
+  .bottom { padding: 32px 24px 48px; flex-direction: column; }
+  .masthead { padding: 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="logo">TRACED<span>HEALTH</span></div>
+  <div class="issue-tag">Ownership Investigation · Series 01</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">The Kitchen Audit</div>
+  <h1>They Own<br><span class="line-accent">Your Cabinet.</span></h1>
+  <p class="hero-body">
+    Open your kitchen cabinet. Every brand you trust — the "natural" ones, the "clean" ones, the ones with the farmers on the label — trace back to a <strong>handful of corporations</strong> most people have never heard of. <strong>Hover over any product to see who actually owns it.</strong>
+  </p>
+</div>
+
+<!-- CABINET -->
+<div class="cabinet-section">
+  <div class="cabinet-label">↓ Your kitchen cabinet — hover to reveal true ownership</div>
+
+  <div class="cabinet">
+
+    <!-- SHELF 1: Snacks & Bars -->
+    <div class="shelf">
+      <div class="shelf-items">
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">Mars Inc.</div>
+              <div class="owner-acq">Acquired 2017 · $600M</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-box color-blue-brand" data-brand="RXBAR">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:11px;">RX<br>BAR</div>
+              <div class="brand-sub">protein bar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">General Mills</div>
+              <div class="owner-acq">Acquired 2014 · $820M</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-wide color-green-brand" data-brand="ANNIE'S">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:10px;">Annie's</div>
+              <div class="brand-sub">organic snacks</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">General Mills</div>
+              <div class="owner-acq">Acquired 2008 · $66M</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-medium color-tan-brand" data-brand="LÄRABAR">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:10px;">LÄRABAR</div>
+              <div class="brand-sub">fruit & nut bar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">Mondelēz</div>
+              <div class="owner-acq">Acquired 2022 · $2.9B</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-box color-orange-brand" data-brand="CLIF BAR">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:9px;">CLIF<br>BAR</div>
+              <div class="brand-sub">energy bar</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name green">Independent</div>
+              <div class="owner-acq">Founder-owned · No investors</div>
+              <div class="owner-arrow green"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-medium color-teal-brand" data-brand="CHOMPS">
+              <div class="zone-dot green"></div>
+              <div class="brand-label" style="font-size:10px;">CHOMPS</div>
+              <div class="brand-sub">meat sticks</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">Kellogg's / Mars</div>
+              <div class="owner-acq">Acquired 2017 via Kellogg's</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-wide color-yellow-brand" data-brand="KASHI">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:11px;">KASHI</div>
+              <div class="brand-sub">"natural" cereal</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SHELF 2: Dairy & Drinks -->
+    <div class="shelf">
+      <div class="shelf-items">
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">China Mengniu</div>
+              <div class="owner-acq">Acquired 2018 · $300M</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-tall color-white-brand" data-brand="SIGGI'S">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:9px; color:#2C1810;">siggi's</div>
+              <div class="brand-sub" style="color:#5C3820;">icelandic skyr</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">DanoneWave</div>
+              <div class="owner-acq">Acquired 2003</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-tall color-blue-brand" data-brand="HORIZON">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:9px;">Horizon<br>Organic</div>
+              <div class="brand-sub">milk</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">PepsiCo</div>
+              <div class="owner-acq">Acquired 1998 · $3.3B</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-tall color-orange-brand" data-brand="NAKED JUICE">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:9px;">NAKED<br>JUICE</div>
+              <div class="brand-sub">"all natural"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name green">Independent</div>
+              <div class="owner-acq">GT Dave · Turned down Coke & Pepsi</div>
+              <div class="owner-arrow green"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-tall color-green-brand" data-brand="GT'S KOMBUCHA">
+              <div class="zone-dot green"></div>
+              <div class="brand-label" style="font-size:8px;">GT's<br>Kombucha</div>
+              <div class="brand-sub">raw kombucha</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">Lactalis (France)</div>
+              <div class="owner-acq">Acquired via Danone → Lactalis</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-tall color-white-brand" data-brand="STONYFIELD">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:9px; color:#2C1810;">STONYFIELD</div>
+              <div class="brand-sub" style="color:#5C3820;">organic yogurt</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name green">Co-op Owned</div>
+              <div class="owner-acq">1,800 farmer-owners since 1988</div>
+              <div class="owner-arrow green"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-tall color-green-brand" data-brand="ORGANIC VALLEY">
+              <div class="zone-dot green"></div>
+              <div class="brand-label" style="font-size:8px;">Organic<br>Valley</div>
+              <div class="brand-sub">dairy co-op</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SHELF 3: Pantry & Supplements -->
+    <div class="shelf" style="margin-bottom:0;">
+      <div class="shelf-items">
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">Nestlé</div>
+              <div class="owner-acq">Acquired 2017 · $2.3B</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-jar color-green-brand" data-brand="GARDEN OF LIFE">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:8px;">Garden<br>of Life</div>
+              <div class="brand-sub">supplements</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">Danone</div>
+              <div class="owner-acq">Acquired 2016 · $560M</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-jar color-teal-brand" data-brand="VEGA">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:11px;">VEGA</div>
+              <div class="brand-sub">plant protein</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">PepsiCo</div>
+              <div class="owner-acq">Acquired 2025 · $1.65B</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-can color-purple-brand" data-brand="POPPI">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:10px;">POPPI</div>
+              <div class="brand-sub">prebiotic soda</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">PepsiCo</div>
+              <div class="owner-acq">Acquired 2025 · $1.2B</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-wide color-red-brand" data-brand="SIETE">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:10px;">SIETE</div>
+              <div class="brand-sub">tortillas & chips</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name green">ESOP Owned</div>
+              <div class="owner-acq">Given to employees by founder · 2010</div>
+              <div class="owner-arrow green"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-wide color-tan-brand" data-brand="BOB'S RED MILL">
+              <div class="zone-dot green"></div>
+              <div class="brand-label" style="font-size:8px;">Bob's Red<br>Mill</div>
+              <div class="brand-sub">whole grains</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="owner-reveal">
+            <div class="owner-pill">
+              <div class="owner-name red">Unilever</div>
+              <div class="owner-acq">Acquired 2016 · $700M</div>
+              <div class="owner-arrow"></div>
+            </div>
+          </div>
+          <div class="product-inner">
+            <div class="product-face size-jar color-navy-brand" data-brand="7TH GENERATION">
+              <div class="zone-dot red"></div>
+              <div class="brand-label" style="font-size:8px;">Seventh<br>Gen</div>
+              <div class="brand-sub">cleaning</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /cabinet -->
+
+  <div class="hover-hint">hover any product to reveal ownership</div>
+
+</div><!-- /cabinet-section -->
+
+<!-- STAT ROW -->
+<div class="stat-row">
+  <div class="stat-box">
+    <div class="stat-box-num red">5</div>
+    <div class="stat-box-label">Corporations own<br>most of what you<br>see on this shelf</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-box-num amber">$14B+</div>
+    <div class="stat-box-label">Spent acquiring<br>"natural" and "organic"<br>brands since 2010</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-box-num steel">Same</div>
+    <div class="stat-box-label">Packaging before<br>and after acquisition.<br>Ownership invisible.</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-box-num green">3</div>
+    <div class="stat-box-label">Genuinely independent<br>brands on this shelf.<br>You can find them.</div>
+  </div>
+</div>
+
+<!-- OWNER LEGEND -->
+<div class="legend-section">
+
+  <div class="owner-block">
+    <div class="owner-block-name red">PepsiCo</div>
+    <div class="owner-block-type">Public · NYSE: PEP · $220B market cap</div>
+    <div class="owner-brands-list">
+      <span class="owner-brand-tag">Naked Juice</span>
+      <span class="owner-brand-tag">Siete</span>
+      <span class="owner-brand-tag">Poppi</span>
+      <span class="owner-brand-tag">Tropicana</span>
+      <span class="owner-brand-tag">Quaker</span>
+      <span class="owner-brand-tag">Kevita</span>
+    </div>
+    <div class="owner-stat">Spent $2.85B acquiring Siete + Poppi alone in 2025 — two brands built on "clean" positioning.</div>
+  </div>
+
+  <div class="owner-block">
+    <div class="owner-block-name red">General Mills</div>
+    <div class="owner-block-type">Public · NYSE: GIS · $33B market cap</div>
+    <div class="owner-brands-list">
+      <span class="owner-brand-tag">Annie's</span>
+      <span class="owner-brand-tag">Lärabar</span>
+      <span class="owner-brand-tag">Kashi</span>
+      <span class="owner-brand-tag">Cascadian Farm</span>
+      <span class="owner-brand-tag">Epic Provisions</span>
+      <span class="owner-brand-tag">Plum Organics</span>
+    </div>
+    <div class="owner-stat">Owns 6 of the most trusted "natural" brands in the snack aisle. Kashi farmers sued over pesticides.</div>
+  </div>
+
+  <div class="owner-block">
+    <div class="owner-block-name red">Nestlé</div>
+    <div class="owner-block-type">Public · SIX: NESN · $290B market cap</div>
+    <div class="owner-brands-list">
+      <span class="owner-brand-tag">Garden of Life</span>
+      <span class="owner-brand-tag">Blue Bottle*</span>
+      <span class="owner-brand-tag">Nespresso</span>
+      <span class="owner-brand-tag">Perrier</span>
+      <span class="owner-brand-tag">Stouffer's</span>
+    </div>
+    <div class="owner-stat">*Blue Bottle sold to Chinese PE firm Centurium Capital, March 2026 — at a loss after 9 years.</div>
+  </div>
+
+  <div class="owner-block">
+    <div class="owner-block-name green">The Independents</div>
+    <div class="owner-block-type">Founder-owned · Co-op · ESOP</div>
+    <div class="owner-brands-list">
+      <span class="owner-brand-tag" style="border-color:rgba(45,106,79,0.4); color:rgba(100,200,140,0.8);">GT's Kombucha</span>
+      <span class="owner-brand-tag" style="border-color:rgba(45,106,79,0.4); color:rgba(100,200,140,0.8);">Organic Valley</span>
+      <span class="owner-brand-tag" style="border-color:rgba(45,106,79,0.4); color:rgba(100,200,140,0.8);">Bob's Red Mill</span>
+      <span class="owner-brand-tag" style="border-color:rgba(45,106,79,0.4); color:rgba(100,200,140,0.8);">Chomps</span>
+      <span class="owner-brand-tag" style="border-color:rgba(45,106,79,0.4); color:rgba(100,200,140,0.8);">Straus Family</span>
+      <span class="owner-brand-tag" style="border-color:rgba(45,106,79,0.4); color:rgba(100,200,140,0.8);">Lundberg</span>
+    </div>
+    <div class="owner-stat">These exist. They're not hard to find. Your money goes to people, not holding companies.</div>
+  </div>
+
+</div>
+
+<!-- BOTTOM -->
+<div class="bottom">
+  <div class="bottom-cta">
+    The brands look independent.<br>
+    The ownership chart <em>does not.</em><br>
+    <strong>Now you know what to look for.</strong>
+  </div>
+  <div class="bottom-meta">
+    tracedhealth.com<br>
+    Scan any barcode<br>
+    to trace ownership<br>
+    ——<br>
+    Series 01 · 2026
+  </div>
+</div>
+
+</body>
+</html>

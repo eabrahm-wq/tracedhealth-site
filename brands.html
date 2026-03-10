@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Brands — TracedHealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Epilogue:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f8f5ef; --paper2: #f0ebe0; --paper3: #e6dfd2;
+  --ink: #1a1814; --ink2: #3a3630; --mid: #6b6358; --dim: #a09888;
+  --rule: #ddd5c4; --rule2: #ccc3b0;
+  --red: #b83020; --green: #2a6040; --amber: #a06820; --gold: #c8960c;
+  --dark: #111008;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Epilogue', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1000; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 200px; }
+
+nav { height: 52px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 50; }
+.nav-logo { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--gold); text-decoration: none; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-link { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.15s; }
+.nav-link:hover, .nav-link.active { color: var(--ink); }
+.nav-right { display: flex; gap: 8px; }
+.nav-search { padding: 5px 14px; background: transparent; border: 1px solid var(--rule2); font-family: var(--mono); font-size: 10px; color: var(--ink); outline: none; width: 180px; }
+.nav-search::placeholder { color: var(--dim); }
+.nav-search-btn { padding: 5px 14px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; }
+
+/* SEARCH BAR */
+.search-bar { background: var(--dark); padding: 36px 48px; }
+.search-bar-inner { max-width: 1100px; margin: 0 auto; }
+.search-wrap { display: flex; gap: 0; max-width: 640px; }
+.search-input { flex: 1; padding: 14px 20px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-right: none; font-family: var(--mono); font-size: 12px; color: #f8f5ef; outline: none; letter-spacing: 0.05em; }
+.search-input:focus { background: rgba(255,255,255,0.1); }
+.search-input::placeholder { color: rgba(248,245,239,0.3); }
+.search-btn { padding: 14px 24px; background: var(--gold); color: var(--dark); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; font-weight: 500; }
+
+/* FILTERS */
+.filters { background: var(--paper2); border-bottom: 2px solid var(--ink); padding: 0 48px; position: sticky; top: 52px; z-index: 40; }
+.filters-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 0; overflow-x: auto; }
+.filter-btn { padding: 14px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); border: none; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.15s; white-space: nowrap; }
+.filter-btn:hover { color: var(--ink); }
+.filter-btn.active { color: var(--ink); border-bottom-color: var(--ink); }
+.filter-btn.red.active { color: var(--red); border-bottom-color: var(--red); }
+.filter-btn.green.active { color: var(--green); border-bottom-color: var(--green); }
+.filter-btn.amber.active { color: var(--amber); border-bottom-color: var(--amber); }
+.filter-divider { width: 1px; height: 20px; background: var(--rule); margin: 0 8px; flex-shrink: 0; }
+
+/* MAIN LAYOUT */
+.main { display: grid; grid-template-columns: 220px 1fr; max-width: 1100px; margin: 0 auto; padding: 0 48px; gap: 32px; }
+
+/* SIDEBAR */
+.sidebar { padding: 32px 0; }
+.sidebar-section { margin-bottom: 32px; }
+.sidebar-title { font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.sidebar-options { display: flex; flex-direction: column; gap: 4px; }
+.sidebar-opt { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; font-size: 13px; color: var(--mid); transition: color 0.15s; }
+.sidebar-opt:hover, .sidebar-opt.active { color: var(--ink); }
+.sidebar-opt input { accent-color: var(--ink); }
+.zone-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.zone-red { background: var(--red); }
+.zone-green { background: var(--green); }
+.zone-yellow { background: var(--amber); }
+
+/* BRAND GRID */
+.brands-area { padding: 32px 0; }
+.brands-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.brands-count { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--mid); }
+.brands-count span { color: var(--ink); font-weight: 500; }
+.sort-select { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; padding: 6px 12px; border: 1px solid var(--rule2); background: var(--paper); color: var(--ink); outline: none; cursor: pointer; }
+
+.brands-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.brand-card { padding: 20px 18px; border: 1px solid var(--rule); background: var(--paper2); text-decoration: none; color: var(--ink); display: block; transition: background 0.15s; }
+.brand-card:hover { background: var(--paper3); }
+.bc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.bc-dot { width: 8px; height: 8px; border-radius: 50%; }
+.bc-cat { font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.bc-name { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 3px; line-height: 1.1; }
+.bc-parent { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.bc-finding { font-size: 12px; color: var(--mid); line-height: 1.5; font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.load-more { display: block; width: 100%; padding: 16px; margin-top: 2px; background: var(--paper2); border: 1px solid var(--rule); font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); cursor: pointer; transition: all 0.15s; text-align: center; }
+.load-more:hover { background: var(--paper3); color: var(--ink); }
+
+/* Loading state */
+.loading-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.loading-card { height: 120px; background: var(--paper2); border: 1px solid var(--rule); animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .search-bar { padding: 24px 20px; }
+  .filters { padding: 0 20px; }
+  .main { grid-template-columns: 1fr; padding: 0 20px; }
+  .sidebar { display: none; }
+  .brands-grid { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">TracedHealth</a>
+  <div class="nav-links">
+    <a href="brands.html" class="nav-link active">Browse Brands</a>
+    <a href="stories.html" class="nav-link">Stories</a>
+    <a href="scan.html" class="nav-link">Scanner</a>
+    <a href="research.html" class="nav-link">For Creators</a>
+    <a href="submit.html" class="nav-link">Submit a Brand</a>
+  </div>
+  <div class="nav-right">
+    <input class="nav-search" id="navSearch" type="text" placeholder="Search a brand…" onkeydown="if(event.key==='Enter')goSearch()">
+    <button class="nav-search-btn" onclick="goSearch()">Go</button>
+  </div>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <div class="search-bar-inner">
+    <div class="search-wrap">
+      <input class="search-input" id="mainSearch" type="text" placeholder="Search 1,257 brands — Siete, RXBAR, Annie's…" oninput="filterBrands()">
+      <button class="search-btn">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <div class="filters-inner">
+    <button class="filter-btn active" onclick="setZone('all', this)">All Brands</button>
+    <button class="filter-btn red" onclick="setZone('red', this)">🔴 Red Zone</button>
+    <button class="filter-btn green" onclick="setZone('green', this)">🟢 Green Zone</button>
+    <button class="filter-btn amber" onclick="setZone('yellow', this)">🟡 Yellow Zone</button>
+    <div class="filter-divider"></div>
+    <button class="filter-btn" onclick="setCategory('cpg', this)">CPG</button>
+    <button class="filter-btn" onclick="setCategory('restaurant', this)">Restaurant</button>
+    <button class="filter-btn" onclick="setCategory('coffee', this)">Coffee</button>
+    <button class="filter-btn" onclick="setCategory('supplement', this)">Supplement</button>
+    <button class="filter-btn" onclick="setCategory('beverage', this)">Beverage</button>
+    <button class="filter-btn" onclick="setCategory('grocery', this)">Grocery</button>
+    <button class="filter-btn" onclick="setCategory('snack', this)">Snack</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Zone</div>
+      <div class="sidebar-options">
+        <label class="sidebar-opt"><input type="radio" name="zone" value="all" checked onchange="setZoneRadio('all')"> All zones</label>
+        <label class="sidebar-opt"><span class="zone-dot zone-red"></span><input type="radio" name="zone" value="red" onchange="setZoneRadio('red')"> Red zone</label>
+        <label class="sidebar-opt"><span class="zone-dot zone-green"></span><input type="radio" name="zone" value="green" onchange="setZoneRadio('green')"> Green zone</label>
+        <label class="sidebar-opt"><span class="zone-dot zone-yellow"></span><input type="radio" name="zone" value="yellow" onchange="setZoneRadio('yellow')"> Yellow zone</label>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Category</div>
+      <div class="sidebar-options" id="catOptions">
+        <label class="sidebar-opt"><input type="checkbox" value="cpg" onchange="toggleCat('cpg')"> CPG / Packaged</label>
+        <label class="sidebar-opt"><input type="checkbox" value="restaurant" onchange="toggleCat('restaurant')"> Restaurant</label>
+        <label class="sidebar-opt"><input type="checkbox" value="coffee" onchange="toggleCat('coffee')"> Coffee</label>
+        <label class="sidebar-opt"><input type="checkbox" value="supplement" onchange="toggleCat('supplement')"> Supplement</label>
+        <label class="sidebar-opt"><input type="checkbox" value="beverage" onchange="toggleCat('beverage')"> Beverage</label>
+        <label class="sidebar-opt"><input type="checkbox" value="grocery" onchange="toggleCat('grocery')"> Grocery</label>
+        <label class="sidebar-opt"><input type="checkbox" value="snack" onchange="toggleCat('snack')"> Snack</label>
+        <label class="sidebar-opt"><input type="checkbox" value="dairy" onchange="toggleCat('dairy')"> Dairy</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="brands-area">
+    <div class="brands-header">
+      <div class="brands-count">Showing <span id="countShowing">—</span> of <span id="countTotal">1,257</span> brands</div>
+      <select class="sort-select" onchange="sortBrands(this.value)">
+        <option value="name">A → Z</option>
+        <option value="zone">Zone (red first)</option>
+        <option value="acquisition">Most recent acquisition</option>
+      </select>
+    </div>
+    <div class="brands-grid" id="brandsGrid">
+      <div class="loading-grid" style="grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:2px;">
+        <div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div>
+        <div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div>
+      </div>
+    </div>
+    <button class="load-more" id="loadMoreBtn" onclick="loadMore()" style="display:none;">Load more brands</button>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5001';
+let allBrands = [];
+let filtered = [];
+let showing = 0;
+const PAGE = 48;
+let currentZone = 'all';
+let currentCats = new Set();
+let currentSort = 'name';
+let searchTerm = '';
+
+async function init() {
+  try {
+    const r = await fetch(`${API}/api/brands?limit=500`);
+    const d = await r.json();
+    allBrands = d.brands || d || [];
+    document.getElementById('countTotal').textContent = allBrands.length.toLocaleString();
+    applyFilters();
+  } catch(e) {
+    // fallback static brands
+    allBrands = [
+      {name:'Siete', slug:'siete', overall_zone:'red', category:'cpg', parent_company:'PepsiCo', headline_finding:'Family-owned tortilla brand sold to PepsiCo for $1.2B in 2025.'},
+      {name:'RXBAR', slug:'rxbar', overall_zone:'red', category:'cpg', parent_company:'Mars Inc.', headline_finding:'"No B.S." bar owned by the company that makes Snickers.'},
+      {name:"siggi's", slug:'siggis', overall_zone:'red', category:'dairy', parent_company:'China Mengniu', headline_finding:'Icelandic-branded yogurt owned by Chinese dairy giant.'},
+      {name:'Poppi', slug:'poppi', overall_zone:'red', category:'beverage', parent_company:'PepsiCo', headline_finding:'Prebiotic soda acquired by PepsiCo for $1.65B in 2025.'},
+      {name:'Clif Bar', slug:'clif-bar', overall_zone:'red', category:'snack', parent_company:'Mondelēz', headline_finding:'Founder turned down $120M in 2000. Sold for $2.9B in 2022.'},
+      {name:"Annie's", slug:'annies', overall_zone:'red', category:'cpg', parent_company:'General Mills', headline_finding:'Organic snack brand acquired by General Mills for $820M.'},
+      {name:"GT's Kombucha", slug:'gts-kombucha', overall_zone:'green', category:'beverage', parent_company:'Founder-owned', headline_finding:'Turned down Coke and Pepsi. Still 100% founder-owned.'},
+      {name:"Bob's Red Mill", slug:'bobs-red-mill', overall_zone:'green', category:'cpg', parent_company:'Employee ESOP', headline_finding:'Founder gave the $100M+ company to employees on his 81st birthday.'},
+      {name:'Organic Valley', slug:'organic-valley', overall_zone:'green', category:'dairy', parent_company:'Farmer co-op', headline_finding:'Farmer-owned cooperative. 1,800 farms. Independent since 1988.'},
+      {name:'Oatly', slug:'oatly', overall_zone:'red', category:'beverage', parent_company:'Blackstone (PE)', headline_finding:'Anti-corporate oat milk backed by world\'s largest PE firm.'},
+      {name:'Olipop', slug:'olipop', overall_zone:'yellow', category:'beverage', parent_company:'VC-backed', headline_finding:'Coke-connected VC money behind the anti-Big Soda soda.'},
+      {name:'Stumptown', slug:'stumptown', overall_zone:'red', category:'coffee', parent_company:'JAB / Peet\'s', headline_finding:'Portland indie coffee icon absorbed by European holding company.'},
+    ];
+    document.getElementById('countTotal').textContent = allBrands.length;
+    applyFilters();
+  }
+}
+
+function applyFilters() {
+  filtered = allBrands.filter(b => {
+    if (currentZone !== 'all' && b.overall_zone !== currentZone) return false;
+    if (currentCats.size > 0 && !currentCats.has(b.category)) return false;
+    if (searchTerm) {
+      const s = searchTerm.toLowerCase();
+      return (b.name||'').toLowerCase().includes(s) || (b.parent_company||'').toLowerCase().includes(s);
+    }
+    return true;
+  });
+
+  if (currentSort === 'zone') {
+    const order = {red:0, yellow:1, green:2};
+    filtered.sort((a,b) => (order[a.overall_zone]||3) - (order[b.overall_zone]||3));
+  } else {
+    filtered.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+  }
+
+  showing = 0;
+  document.getElementById('brandsGrid').innerHTML = '';
+  renderMore();
+}
+
+function renderMore() {
+  const grid = document.getElementById('brandsGrid');
+  const slice = filtered.slice(showing, showing + PAGE);
+  slice.forEach(b => {
+    const zoneColor = b.overall_zone === 'red' ? '#b83020' : b.overall_zone === 'green' ? '#2a6040' : '#d4720c';
+    const card = document.createElement('a');
+    card.href = `brand-profile-clean.html?brand=${b.slug || encodeURIComponent(b.name)}`;
+    card.className = 'brand-card';
+    card.innerHTML = `
+      <div class="bc-header">
+        <div class="bc-dot" style="background:${zoneColor}"></div>
+        <div class="bc-cat">${b.category || ''}</div>
+      </div>
+      <div class="bc-name">${b.name}</div>
+      <div class="bc-parent">${b.parent_company || 'Unknown'}</div>
+      <div class="bc-finding">${b.headline_finding || ''}</div>
+    `;
+    grid.appendChild(card);
+  });
+  showing += slice.length;
+  document.getElementById('countShowing').textContent = showing;
+  document.getElementById('loadMoreBtn').style.display = showing < filtered.length ? 'block' : 'none';
+}
+
+function loadMore() { renderMore(); }
+
+function filterBrands() {
+  searchTerm = document.getElementById('mainSearch').value.trim();
+  applyFilters();
+}
+
+function setZone(zone, btn) {
+  currentZone = zone;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  applyFilters();
+}
+function setZoneRadio(zone) { currentZone = zone; applyFilters(); }
+
+function setCategory(cat, btn) {
+  if (currentCats.has(cat)) { currentCats.delete(cat); if(btn) btn.classList.remove('active'); }
+  else { currentCats.add(cat); if(btn) btn.classList.add('active'); }
+  applyFilters();
+}
+function toggleCat(cat) {
+  if (currentCats.has(cat)) currentCats.delete(cat); else currentCats.add(cat);
+  applyFilters();
+}
+function sortBrands(val) { currentSort = val; applyFilters(); }
+function goSearch() {
+  const q = document.getElementById('navSearch').value.trim();
+  if (q) window.location.href = `brand-profile-clean.html?brand=${encodeURIComponent(q)}`;
+}
+
+init();
+</script>
+</body>
+</html>
